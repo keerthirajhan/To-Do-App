@@ -1,0 +1,168 @@
+/* ===== General Styles ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 2em;
+  letter-spacing: 1px;
+  animation: slideDown 0.8s ease;
+}
+
+/* ===== Input ===== */
+.input-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px 0 0 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 5px rgba(106,17,203,0.3);
+  outline: none;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#addTaskBtn {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  color: #fff;
+  border-radius: 0 8px 8px 0;
+}
+
+#addTaskBtn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Task List ===== */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 12px 15px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+li.completed {
+  text-decoration: line-through;
+  color: #888;
+  background: #d4f0e0;
+}
+
+/* Buttons inside li */
+li button {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+li button:hover {
+  opacity: 1;
+}
+
+li .edit-btn {
+  background: #ffb74d;
+  color: #fff;
+}
+
+li .delete-btn {
+  background: #ff5252;
+  color: #fff;
+}
+
+/* Clear All Button */
+.clear-btn {
+  background: #f44336;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.clear-btn:hover {
+  transform: scale(1.03);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideDown {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 500px) {
+  .container {
+    padding: 20px 15px;
+  }
+  input[type="text"] {
+    font-size: 14px;
+  }
+  button {
+    font-size: 14px;
+  }
+}
